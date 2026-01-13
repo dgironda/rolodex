@@ -1,0 +1,539 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=League+Spartan:wght@600;700;800&display=swap');
+
+.app {
+  min-height: 100vh;
+  font-family: 'Courier Prime', monospace;
+}
+
+.header {
+  text-align: center;
+  color: #2c1810;
+  margin-bottom: 40px;
+  padding: 20px;
+}
+
+.header h1 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+  letter-spacing: 0.05em;
+  color: #3d2817;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.header p {
+  font-size: 1rem;
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 968px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* SIDEBAR */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.controls-panel {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 4px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn-add {
+  padding: 14px 24px;
+  background: #2c1810;
+  color: #f5e6d3;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 0 #1a0f0a;
+  position: relative;
+  top: 0;
+}
+
+.btn-add:hover {
+  background: #3d2817;
+  top: 2px;
+  box-shadow: 0 2px 0 #1a0f0a;
+}
+
+.btn-add:active {
+  top: 4px;
+  box-shadow: 0 0 0 #1a0f0a;
+}
+
+.sort-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-controls label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+  font-weight: 700;
+}
+
+.sort-select {
+  padding: 10px 12px;
+  border: 2px solid #2c1810;
+  background: white;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: #5d4a3a;
+}
+
+.index-display {
+  padding: 15px;
+  background: #2c1810;
+  color: #f5e6d3;
+  text-align: center;
+  border-radius: 2px;
+}
+
+.index-text {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.alphabet-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+  gap: 5px;
+}
+
+.letter-btn {
+  aspect-ratio: 1;
+  background: white;
+  border: 2px solid #2c1810;
+  font-family: 'League Spartan', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #2c1810;
+}
+
+.letter-btn:hover {
+  background: #f5e6d3;
+  transform: scale(1.1);
+}
+
+.letter-btn.active {
+  background: #2c1810;
+  color: #f5e6d3;
+  transform: scale(1.1);
+}
+
+/* FORM */
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 4px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h2 {
+  margin-bottom: 20px;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2c1810;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+  font-weight: 700;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 2px solid #2c1810;
+  background: white;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #5d4a3a;
+}
+
+.btn-submit {
+  padding: 14px 24px;
+  background: #2c1810;
+  color: #f5e6d3;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 0 #1a0f0a;
+  position: relative;
+  top: 0;
+}
+
+.btn-submit:hover {
+  background: #3d2817;
+  top: 2px;
+  box-shadow: 0 2px 0 #1a0f0a;
+}
+
+.btn-submit:active {
+  top: 4px;
+  box-shadow: 0 0 0 #1a0f0a;
+}
+
+/* ROLODEX CONTAINER */
+.rolodex-container {
+  perspective: 1500px;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 20px;
+}
+
+.rolodex-base {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 30px;
+  background: linear-gradient(180deg, #3d2817 0%, #2c1810 100%);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.base-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 10%;
+  width: 80%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.3), transparent);
+  filter: blur(10px);
+}
+
+.cards-stack {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 500px;
+  transform-style: preserve-3d;
+  margin: 0 auto;
+}
+
+.rolodex-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 450px;
+  height: 280px;
+  margin-left: -225px;
+  margin-top: -140px;
+  background: #f5e6d3;
+  border-radius: 4px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+}
+
+.rolodex-card.active {
+  filter: none;
+}
+
+.card-index {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-family: 'League Spartan', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.1em;
+}
+
+.btn-delete {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #2c1810;
+  color: #f5e6d3;
+  border: none;
+  width: 32px;
+  height: 32px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  z-index: 10;
+}
+
+.btn-delete:hover {
+  background: #d32f2f;
+  transform: rotate(90deg);
+}
+
+.card-content {
+  padding: 50px 40px 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #2c1810;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.card-divider {
+  height: 3px;
+  background: #2c1810;
+  margin-bottom: 25px;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 15px;
+  font-size: 0.95rem;
+}
+
+.detail-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: #666;
+  padding-top: 2px;
+}
+
+.detail-value {
+  color: #2c1810;
+  word-break: break-word;
+}
+
+.card-corners {
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(44, 24, 16, 0.15);
+}
+
+.corner-tl {
+  top: 8px;
+  left: 8px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-tr {
+  top: 8px;
+  right: 8px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bl {
+  bottom: 8px;
+  left: 8px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-br {
+  bottom: 8px;
+  right: 8px;
+  border-left: none;
+  border-top: none;
+}
+
+.navigation-hint {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(44, 24, 16, 0.9);
+  color: #f5e6d3;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* EMPTY STATE */
+.empty-state {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px dashed rgba(44, 24, 16, 0.3);
+  border-radius: 4px;
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 450px;
+}
+
+.empty-card p {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c1810;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.empty-subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  margin-top: 10px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  opacity: 0.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .card-header h2 {
+    font-size: 2rem;
+  }
+  
+  .detail-row {
+    grid-template-columns: 80px 1fr;
+    gap: 10px;
+  }
+  
+  .card-content {
+    padding: 40px 25px 30px;
+  }
+  
+  .rolodex-card {
+    max-width: 350px;
+    margin-left: -175px;
+  }
+}
